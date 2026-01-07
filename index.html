@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0e3de5;
+            color: rgb(136, 14, 14);
+            text-align: center;
+        }
+        input {
+            padding: 10px;
+            width: 250px;
+        }
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .movie {
+            margin: 15px;
+        }
+        img {
+            width: 150px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Movie </h1>
+
+<input type="text" id="movieName" placeholder="Enter movie name">
+<button onclick="searchMovie()">Search</button>
+
+<div id="result"></div>
+
+<script>
+function searchMovie() {
+    const movie = document.getElementById("movieName").value;
+
+    fetch("movie_api.php?search=" + movie)
+        .then(res => res.json())
+        .then(data => {
+            let output = "";
+
+            if (data.Search) {
+                data.Search.forEach(movie => {
+                    output += `
+                        <div class="movie">
+                            <h3>${movie.Title} (${movie.Year})</h3>
+                            <img src="${movie.Poster}">
+                        </div>
+                    `;
+                });
+            } else {
+                output = "<p>No movie found</p>";
+            }
+
+            document.getElementById("result").innerHTML = output;
+        });
+}
+</script>
+
+</body>
+</html>
